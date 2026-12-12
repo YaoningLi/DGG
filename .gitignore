@@ -1,0 +1,38 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments & packaging
+.venv/
+venv/
+env/
+build/
+dist/
+*.egg-info/
+
+# Datasets, intermediate caches, and feature dumps
+data/
+PedestrianActionBenchmark/data/
+
+# Model checkpoints, pretrained weights, and training outputs
+workdir/
+pretrained/
+lightning_logs/
+checkpoints/
+*.pth
+*.pth.tar
+*.ckpt
+*.bin
+*.pkl
+*.npy
+*.npz
+events.out.tfevents.*
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo

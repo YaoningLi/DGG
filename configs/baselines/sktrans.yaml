@@ -1,0 +1,72 @@
+WORK_SET:
+  gpus: [0]
+  pretrained_path: ''
+  work_dir: './workdir'
+  dataset: 'PIE'          # PIE | JAAD
+  gate_type: 'single'
+  model_type: 'sktrans'
+  balance: False
+  uncertainty: False
+  uncertainty_thresh: 0.8
+  seed: 2
+  resume: False
+  patience: 70
+  max_epoch: 300
+  dp: False
+  optimizer: SGD
+  lr_decay: 0.99
+  bs: 16
+  loss: 'ce'
+  multiput: ['pose_3d']
+  lr_scheduler: step
+  scheduler_args:
+    step:
+      max_epoch: 70
+      warm_up: 10
+      step_lr: [20, 50]
+    cosine:
+      max_epoch: 70
+      warm_up: 10
+  random_move: False
+  scale_range_train: [1, 3]
+  scale_range_test: [2, 2]
+
+PIE:
+  pretrained: False
+  context_normalize: False
+  adjust_mod: 'auto'
+  lradj: 'type1'
+  use_data_aug: False
+  pose_view: 'bj'
+  context_model:
+    lr: 0.01
+    weight_decay: 0.0001
+    ip_dim: 7
+    seq_len: 15
+    d_model: 32
+    nhead: 2
+    nlayers: 2
+    dropout: 0.1
+  pose_model:
+    pose_type: '3d'
+    model_name: 'sktrans'
+
+JAAD:
+  pretrained: False
+  context_normalize: False
+  adjust_mod: 'auto'
+  lradj: 'type1'
+  use_data_aug: False
+  pose_view: 'bj'
+  context_model:
+    lr: 0.01
+    weight_decay: 0.0001
+    ip_dim: 7
+    seq_len: 15
+    d_model: 32
+    nhead: 2
+    nlayers: 2
+    dropout: 0.1
+  pose_model:
+    pose_type: '3d'
+    model_name: 'sktrans'

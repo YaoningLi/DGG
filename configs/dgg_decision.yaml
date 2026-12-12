@@ -1,0 +1,38 @@
+WORK_SET:
+  gpus: [0]
+  pretrained_path: ''
+  work_dir: './workdir'
+  dataset: 'PIE'          # PIE | JAAD
+  gate_type: 'logist'
+  model_type: 'two_branch'
+  balance: False
+  uncertainty: False
+  uncertainty_thresh: 0.8
+  seed: 52
+  resume: False
+  patience: 20
+  max_epoch: 300
+  dp: False
+  optimizer: AdamW
+  lr_decay: 0.99
+  bs: 32
+  loss: 'ce'
+  multiput: ['bbox', 'center', 'speed', 'pose']
+
+PIE:
+  decision:
+    fusion_model_type: 'two_branch'
+    pred_tag: ''
+    solver: 'lbfgs'
+    multi_class: 'multinomial'
+    C: 1.0
+    max_iter: 50000
+
+JAAD:
+  decision:
+    fusion_model_type: 'two_branch'
+    pred_tag: ''
+    solver: 'lbfgs'       # or 'liblinear' with multi_class: 'ovr'
+    multi_class: 'multinomial'
+    C: 1.0
+    max_iter: 50000

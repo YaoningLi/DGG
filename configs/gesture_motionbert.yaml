@@ -1,0 +1,102 @@
+WORK_SET:
+  gpus: [0]
+  pretrained_path: ''
+  work_dir: './workdir'
+  dataset: 'PIE'          # PIE | JAAD
+  gate_type: 'single'
+  model_type: 'motionbert'
+  balance: False
+  uncertainty: False
+  uncertainty_thresh: 0.8
+  test_error: False
+  seed: 0
+  resume: False
+  patience: 20
+  max_epoch: 300
+  dp: False
+  optimizer: AdamW
+  lr_decay: 0.99
+  bs: 32
+  multiput: ['pose']
+  lr_scheduler: step
+  scheduler_args:
+    step:
+      max_epoch: 70
+      warm_up: 10
+      step_lr: [20, 50]
+    cosine:
+      max_epoch: 70
+      warm_up: 10
+  random_move: True
+  scale_range_train: [1, 3]
+  scale_range_test: [2, 2]
+
+PIE:
+  pretrained: False
+  context_normalize: False
+  adjust_mod: 'auto'
+  lradj: 'type1'
+  loss: 'ce'
+  use_data_aug: False
+  context_model:
+    lr: 0.005
+    weight_decay: 0.0004
+    ip_dim: 7
+    seq_len: 15
+    d_model: 32
+    nhead: 2
+    nlayers: 2
+    dropout: 0.1
+  pose_model:
+    model_name: 'motionbert'
+    pretrained_path: './pretrained/motionBERT_pretrain.bin'  # Set to '' to train from scratch
+    model_version: 'class'
+    lr_backbone: 0.0001
+    lr_head: 0.0001
+    momentum: 0.9
+    weight_decay: 0.01
+    maxlen: 15
+    mlp_ratio: 2
+    depth: 3
+    dim_rep: 512
+    dim_feat: 512
+    num_heads: 8
+    att_fuse: True
+    num_joints: 17
+    hidden_dim: 2048
+    dropout_ratio: 0.0
+
+JAAD:
+  pretrained: False
+  context_normalize: False
+  adjust_mod: 'auto'
+  lradj: 'type1'
+  loss: 'bce'
+  use_data_aug: False
+  context_model:
+    lr: 0.005
+    weight_decay: 0.0004
+    ip_dim: 7
+    seq_len: 15
+    d_model: 32
+    nhead: 2
+    nlayers: 2
+    dropout: 0.1
+  pose_model:
+    model_name: 'motionbert'
+    pretrained_path: './pretrained/motionBERT_pretrain.bin'  # Set to '' to train from scratch
+    model_version: 'class'
+    lr_backbone: 0.0001
+    lr_head: 0.0001
+    momentum: 0.9
+    weight_decay: 0.01
+    maxlen: 15
+    mlp_ratio: 2
+    depth: 3
+    dim_rep: 512
+    dim_feat: 512
+    num_heads: 8
+    att_fuse: True
+    num_joints: 17
+    hidden_dim: 2048
+    dropout_ratio: 0.0
